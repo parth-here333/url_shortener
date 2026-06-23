@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+</head>
+<body>
+
+    <h1>URL Shortener</h1>
+    <h2>
+    Welcome <%= user.name %>
+    </h2>
+
+<hr>
+    <form action="/" method="POST">
+
+    <input
+        type="text"
+        name="redirectUrl"
+        placeholder="Enter URL"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="alias"
+        placeholder="Custom Alias (Optional)"
+    >
+
+    <br><br>
+
+    <label>Expiration Date (Optional)</label>
+
+    <br>
+
+    <input
+        type="datetime-local"
+        name="expiresAt"
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Shorten
+    </button>
+
+</form>
+
+    <% if(typeof shortUrl !== 'undefined') { %>
+        <h3>Your Short URL:</h3>
+
+        <a href="/<%= shortUrl %>">
+            http://localhost:3000/<%= shortUrl %>
+        </a>
+    <% } %>
+    
+    
+    <table border="1">
+    <tr>
+        <th>Short Code</th>
+        <th>Original URL</th>
+        <th>Clicks</th>
+    </tr>
+
+    <% urls.forEach((url)=> { %>
+
+        <tr>
+            <td>
+                <%= url.short_code %>
+            </td>
+
+            <td>
+                <%= url.long_url %>
+            </td>
+
+            <td>
+                <%= url.clicks %>
+            </td>
+        </tr>
+
+    <% }) %>
+  
+</table>
+   <form
+    action="/auth/logout"
+    method="GET"
+    style="display:inline;"
+>
+    <button type="submit">
+        Logout
+    </button>
+</form>
+</body>
+</html>
